@@ -1,0 +1,20 @@
+{
+  "grammars": [
+    {
+      "name": "xquery",
+      "camelcase": "XQuery",
+      "scope": "source.xquery",
+      "path": ".",
+      "file-types": ["xq", "xqm", "xql", "xqy", "xquery", "xqws"],
+      "highlights": "queries/highlights.scm",
+      "injection-regex": "^(xquery|xq)$"
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT",
+    "description": "XQuery 4.0 grammar for tree-sitter, with the Update Facility, Full Text and BaseX syntax",
+    "links": { "repository": "https://github.com/hutchkintoot/tree-sitter-xquery" }
+  },
+  "bindings": { "c": false, "go": false, "node": false, "python": false, "rust": false, "swift": false }
+}

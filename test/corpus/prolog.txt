@@ -1,0 +1,171 @@
+============================================================
+Version and library module
+============================================================
+
+xquery version "4.0";
+module namespace u = "urn:u";
+
+------------------------------------------------------------
+
+(module
+  (version_declaration
+    (string))
+  (module_declaration
+    (name)
+    (string)))
+
+============================================================
+Imports
+============================================================
+
+import module namespace u = "urn:u" at "u.xqm", "v.xqm";
+import schema default element namespace "urn:s";
+1
+
+------------------------------------------------------------
+
+(module
+  (module_import
+    (name)
+    (string)
+    (string)
+    (string))
+  (schema_import
+    (string))
+  (query_body
+    (number)))
+
+============================================================
+Variable declarations
+============================================================
+
+declare %private variable $u:x as xs:int* := 1, 2;
+declare variable $y external := 3;
+$y
+
+------------------------------------------------------------
+
+(module
+  (variable_declaration
+    (annotation
+      (name))
+    (variable
+      (variable_name))
+    (type_declaration
+      (sequence_type
+        (type_name
+          (name))
+        (occurrence)))
+    (number)
+    (number))
+  (variable_declaration
+    (variable
+      (variable_name))
+    (number))
+  (query_body
+    (variable
+      (variable_name))))
+
+============================================================
+Function declaration with defaults and types
+============================================================
+
+declare %updating function u:f($a as fn(item()) as xs:string?, $b := "!") as element()+ { $a };
+
+------------------------------------------------------------
+
+(module
+  (function_declaration
+    (annotation
+      (name))
+    (name)
+    (parameter_list
+      (parameter
+        (variable
+          (variable_name))
+        (type_declaration
+          (sequence_type
+            (type_name
+              (name))
+            (argument_list
+              (function_call
+                (function_name)
+                (argument_list)))
+            (sequence_type
+              (type_name
+                (name))
+              (occurrence)))))
+      (parameter
+        (variable
+          (variable_name))
+        (string)))
+    (type_declaration
+      (sequence_type
+        (type_name
+          (name))
+        (argument_list)
+        (occurrence)))
+    (enclosed_expr
+      (variable
+        (variable_name)))))
+
+============================================================
+RESTXQ annotations
+============================================================
+
+declare %rest:path("/a/{$b}") %rest:GET %output:method("html") function u:a($b) { () };
+
+------------------------------------------------------------
+
+(module
+  (function_declaration
+    (annotation
+      (name)
+      (string))
+    (annotation
+      (name))
+    (annotation
+      (name)
+      (string))
+    (name)
+    (parameter_list
+      (parameter
+        (variable
+          (variable_name))))
+    (enclosed_expr
+      (parenthesized_expr))))
+
+============================================================
+Other declarations
+============================================================
+
+declare default function namespace "urn:f";
+declare option output:indent "yes";
+declare record u:r(a as xs:int, b? as item()*);
+1
+
+------------------------------------------------------------
+
+(module
+  (declaration
+    (name)
+    (name)
+    (name)
+    (string))
+  (option_declaration
+    (name)
+    (string))
+  (declaration
+    (name)
+    (name)
+    (argument_list
+      (name)
+      (name)
+      (name)
+      (lookup)
+      (function_call
+        (function_name)
+        (argument_list))
+      (operator)))
+  (query_body
+    (number)))

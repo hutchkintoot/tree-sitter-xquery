@@ -1,0 +1,252 @@
+============================================================
+FLWOR with comparison
+============================================================
+
+for $i at $p in 1 to 3
+let $m := map { "k": $i }
+where $i < 3
+order by $i descending
+return $m?k
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (name)
+    (variable
+      (variable_name))
+    (name)
+    (variable
+      (variable_name))
+    (number)
+    (number)
+    (name)
+    (variable
+      (variable_name))
+    (operator)
+    (name)
+    (enclosed_expr
+      (string)
+      (operator)
+      (variable
+        (variable_name)))
+    (variable
+      (variable_name))
+    (operator)
+    (number)
+    (name)
+    (name)
+    (variable
+      (variable_name))
+    (name)
+    (variable
+      (variable_name))
+    (lookup
+      (name))))
+
+============================================================
+Constructor after a keyword
+============================================================
+
+if ($x) then <a/> else ()
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (function_call
+      (function_name)
+      (argument_list
+        (variable
+          (variable_name))))
+    (direct_element
+      (tag_name))
+    (parenthesized_expr)))
+
+============================================================
+Wildcards and multiplication
+============================================================
+
+(child::*, @*, $x * 2, *:local, p:*)
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (parenthesized_expr
+      (name)
+      (operator)
+      (wildcard)
+      (operator)
+      (wildcard)
+      (variable
+        (variable_name))
+      (operator)
+      (number)
+      (wildcard)
+      (prefix_wildcard))))
+
+============================================================
+Paths keep keywords as names
+============================================================
+
+//div[@class = "x"]/node()
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (operator)
+    (name)
+    (predicate
+      (operator)
+      (name)
+      (operator)
+      (string))
+    (operator)
+    (function_call
+      (function_name)
+      (argument_list))))
+
+============================================================
+Calls and function references
+============================================================
+
+count($x), u:f#2, $f(1), $m?(1)
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (function_call
+      (function_name)
+      (argument_list
+        (variable
+          (variable_name))))
+    (function_reference
+      (function_name)
+      (number))
+    (variable
+      (variable_name))
+    (argument_list
+      (number))
+    (variable
+      (variable_name))
+    (lookup
+      (parenthesized_expr
+        (number)))))
+
+============================================================
+Inline functions and arrows
+============================================================
+
+$x => sort((), fn($a) { -$a }) =!> string()
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (variable
+      (variable_name))
+    (operator)
+    (function_call
+      (function_name)
+      (argument_list
+        (parenthesized_expr)
+        (function_call
+          (function_name)
+          (argument_list
+            (variable
+              (variable_name))))
+        (enclosed_expr
+          (operator)
+          (variable
+            (variable_name)))))
+    (operator)
+    (function_call
+      (function_name)
+      (argument_list))))
+
+============================================================
+Destructuring and ternary
+============================================================
+
+let $[$a, $b] := [1, 2] return $a ?? $b !! 0
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (name)
+    (destructuring
+      (array
+        (variable
+          (variable_name))
+        (variable
+          (variable_name))))
+    (operator)
+    (array
+      (number)
+      (number))
+    (variable
+      (variable_name))
+    (operator)
+    (variable
+      (variable_name))
+    (operator)
+    (number)))
+
+============================================================
+Update facility
+============================================================
+
+copy $c := <a/> modify (insert node <b/> into $c, delete node $c/x) return $c
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (name)
+    (variable
+      (variable_name))
+    (operator)
+    (direct_element
+      (tag_name))
+    (parenthesized_expr
+      (name)
+      (direct_element
+        (tag_name))
+      (variable
+        (variable_name))
+      (name)
+      (variable
+        (variable_name))
+      (operator)
+      (name))
+    (variable
+      (variable_name))))
+
+============================================================
+Strings, templates and constructors
+============================================================
+
+("a""b", 'c''d', `x {$y} z`, ``[ q `{ $r }` ]``)
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (parenthesized_expr
+      (string)
+      (string)
+      (string_template
+        (template_text)
+        (enclosed_expr
+          (variable
+            (variable_name)))
+        (template_text))
+      (string_constructor
+        (template_text)
+        (interpolation
+          (variable
+            (variable_name)))))))

@@ -1,0 +1,54 @@
+============================================================
+Element with attributes and content
+============================================================
+
+<a x="1" y="{$v}">text &amp; {{ {$v} }}<b/><!-- c --><?pi data?><![CDATA[ <raw> ]]></a>
+
+------------------------------------------------------------
+
+(module
+  (query_body
+    (direct_element
+      (tag_name)
+      (attribute
+        (attribute_name)
+        (attribute_value
+          (text)))
+      (attribute
+        (attribute_name)
+        (attribute_value
+          (enclosed_expr
+            (variable
+              (variable_name)))))
+      (text)
+      (entity_ref)
+      (text)
+      (escape)
+      (text)
+      (enclosed_expr
+        (variable
+          (variable_name)))
+      (text)
+      (escape)
+      (direct_element
+        (tag_name))
+      (direct_comment)
+      (direct_pi)
+      (cdata)
+      (tag_name))))
+
+============================================================
+Comments and pragmas
+============================================================
+
+(:~ doc :) (# basex:non-deterministic #) { 1 (: inner :) }
+
+------------------------------------------------------------
+
+(module
+  (comment)
+  (query_body
+    (pragma)
+    (enclosed_expr
+      (number)
+      (comment))))
